@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Race Game - Melbourne & Sydney</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+    <!-- Firebase SDK (loaded conditionally) -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+    <!-- Firebase Config - Edit this file to enable Firebase -->
+    <script src="js/firebase-config.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🏁 Race Game</h1>
+            <button id="settingsBtn" class="btn-secondary">Settings</button>
+        </header>
+
+        <div class="race-info">
+            <div class="info-card">
+                <h3>Currently Racing</h3>
+                <div id="currentlyRacing" class="participant-list"></div>
+            </div>
+            <div class="info-card">
+                <h3>Last Week's Winner</h3>
+                <div id="lastWinner" class="winner-display">-</div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <select id="participantSelect">
+                <option value="">Select a participant...</option>
+                <option value="ADD_ALL">ADD ALL</option>
+            </select>
+            <button id="addParticipantBtn" class="btn-primary">Add Participant</button>
+            <button id="startRaceBtn" class="btn-primary" disabled>Start Race</button>
+            <button id="restartBtn" class="btn-secondary" disabled>Restart Race</button>
+        </div>
+
+        <!-- Map container - larger size for better visibility -->
+        <div id="map" class="map-container" style="width: 100%; height: 800px; min-height: 800px; border: 2px solid #ddd; background: #f0f0f0;"></div>
+
+        <div id="raceStatus" class="race-status"></div>
+    </div>
+
+    <!-- Winner Modal -->
+    <div id="winnerModal" class="modal">
+        <div class="modal-content">
+            <h2>🎉 Winner!</h2>
+            <div id="winnerName" class="winner-name"></div>
+            <button id="continueBtn" class="btn-primary">Continue</button>
+        </div>
+    </div>
+
+    <!-- Load app.js first -->
+    <script src="js/app.js"></script>
+    
+    <!-- Then load Google Maps API with callback -->
+    <script>
+        function initMap() {
+            console.log('Google Maps API loaded, initializing RaceGame...');
+            // This callback is called by Google Maps API when ready
+            if (typeof RaceGame !== 'undefined') {
+                console.log('RaceGame class found, creating instance...');
+                window.raceGame = new RaceGame();
+            } else {
+                console.error('RaceGame class not found - app.js may not have loaded');
+                // Try loading app.js if it's not there
+                setTimeout(() => {
+                    if (typeof RaceGame !== 'undefined') {
+                        window.raceGame = new RaceGame();
+                    } else {
+                        console.error('RaceGame still not found after timeout');
+                    }
+                }, 1000);
+            }
+        }
+    </script>
+    <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyDprLWIcLXc22OlRnzFiDlejYF6b9r6vQI&libraries=geometry,places&callback=initMap" async defer></script>
+</body>
+</html>

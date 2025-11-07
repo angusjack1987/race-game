@@ -1,0 +1,15 @@
+:root{--bg:#0b1020;--card:#12172b;--text:#e8ecff;--muted:#a9b0c6;--accent:#6aa1ff;--accent-2:#00e0b8}
+*{box-sizing:border-box}html,body{margin:0;padding:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Noto Sans,sans-serif;background:var(--bg);color:var(--text)}
+.container{max-width:720px;margin:48px auto;padding:0 16px}
+h1{font-size:28px;margin:0 0 16px}
+.card{background:var(--card);border:1px solid #1e2747;border-radius:12px;padding:16px;margin-top:16px}
+label{display:block;color:var(--muted);font-size:13px;margin-bottom:6px}
+input{width:100%;padding:10px 12px;border-radius:8px;border:1px solid #2a355e;background:#0c132a;color:var(--text)}
+.actions{display:flex;gap:12px;align-items:center;margin-top:12px}
+.button,button{appearance:none;border:none;background:var(--accent);color:#071021;font-weight:600;padding:10px 14px;border-radius:10px;text-decoration:none;display:inline-block}
+.button.disabled{pointer-events:none;opacity:.5}
+button.secondary{background:#223058;color:var(--text)}
+.status{display:block;margin-top:8px;color:var(--muted)}
+
+
+

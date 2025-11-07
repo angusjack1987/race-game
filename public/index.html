@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Yahoo Fantasy NBA Sync</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>Yahoo Fantasy NBA Sync</h1>
+      <div id="auth">
+        <button id="loginBtn">Sign in with Yahoo</button>
+        <button id="logoutBtn" class="secondary">Sign out</button>
+        <span id="authStatus" class="status"></span>
+      </div>
+
+      <div class="card">
+        <label for="leagueKey">League Key</label>
+        <input id="leagueKey" placeholder="e.g. nba.l.12345" />
+
+        <div class="actions">
+          <button id="syncBtn">Sync</button>
+          <a id="downloadLink" href="/api/download" download class="button disabled">Download CSV</a>
+        </div>
+        <div id="result" class="status"></div>
+      </div>
+    </div>
+
+    <script>
+      const loginBtn = document.getElementById('loginBtn');
+      const logoutBtn = document.getElementById('logoutBtn');
+      const authStatus = document.getElementById('authStatus');
+      const syncBtn = document.getElementById('syncBtn');
+      const downloadLink = document.getElementById('downloadLink');
+      const leagueKeyInput = document.getElementById('leagueKey');
+      const result = document.getElementById('result');
+      let lastSync = { count: 0, leagueKey: '' };
+
+      async function refreshAuth() {
+        try {
+          const res = await fetch('/api/session');
+          const json = await res.json();
+          if (json.authenticated) {
+            authStatus.textContent = 'Signed in';
+            loginBtn.style.display = 'none';
+            logoutBtn.style.display = 'inline-block';
+          } else {
+            authStatus.textContent = 'Signed out';
+            loginBtn.style.display = 'inline-block';
+            logoutBtn.style.display = 'none';
+          }
+        } catch (e) {
+          authStatus.textContent = 'Error checking session';
+        }
+      }
+
+      loginBtn.addEventListener('click', () => {
+        window.location.href = '/auth/login';
+      });
+      logoutBtn.addEventListener('click', () => {
+        window.location.href = '/auth/logout';
+      });
+
+      syncBtn.addEventListener('click', async () => {
+        const league_key = leagueKeyInput.value.trim();
+        if (!league_key) {
+          result.textContent = 'Enter a League Key first';
+          return;
+        }
+        result.textContent = 'Syncing...';
+        syncBtn.disabled = true;
+        downloadLink.classList.add('disabled');
+        try {
+          const res = await fetch('/api/sync', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ league_key }),
+          });
+          if (!res.ok) throw new Error('Sync failed');
+          const json = await res.json();
+          lastSync = json;
+          result.textContent = `Synced ${json.count} players`;
+          downloadLink.classList.remove('disabled');
+        } catch (e) {
+          result.textContent = 'Sync failed';
+        } finally {
+          syncBtn.disabled = false;
+        }
+      });
+
+      downloadLink.addEventListener('click', async (e) => {
+        if (downloadLink.classList.contains('disabled')) return;
+        e.preventDefault();
+        try {
+          const res = await fetch('/api/download', { credentials: 'same-origin' });
+          if (!res.ok) {
+            const msg = await res.text();
+            result.textContent = msg || 'Download failed';
+            return;
+          }
+          const blob = await res.blob();
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          const cd = res.headers.get('Content-Disposition') || '';
+          const m = cd.match(/filename="?([^";]+)"?/i);
+          const filename = (m && m[1]) || `yahoo_${(lastSync.leagueKey||'league').replace(/\W+/g,'_')}.csv`;
+          a.href = url;
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          URL.revokeObjectURL(url);
+        } catch (err) {
+          result.textContent = 'Download failed';
+        }
+      });
+
+      refreshAuth();
+    </script>
+  </body>
+  </html>
+
+

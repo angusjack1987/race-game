@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- Car body -->
+  <rect x="8" y="24" width="48" height="20" rx="4" fill="#667eea"/>
+  <!-- Car roof -->
+  <path d="M 16 24 Q 32 12 48 24" stroke="#5568d3" stroke-width="2" fill="#5568d3"/>
+  <!-- Windows -->
+  <rect x="18" y="20" width="12" height="8" rx="2" fill="#e0e7ff"/>
+  <rect x="34" y="20" width="12" height="8" rx="2" fill="#e0e7ff"/>
+  <!-- Wheels -->
+  <circle cx="18" cy="44" r="6" fill="#333"/>
+  <circle cx="46" cy="44" r="6" fill="#333"/>
+  <circle cx="18" cy="44" r="3" fill="#666"/>
+  <circle cx="46" cy="44" r="3" fill="#666"/>
+  <!-- Headlights -->
+  <circle cx="12" cy="32" r="2" fill="#fff"/>
+  <circle cx="52" cy="32" r="2" fill="#fff"/>
+</svg>
+
+

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - Race Game</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <!-- Firebase SDK (loaded conditionally) -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+    <!-- Firebase Config - Edit this file to enable Firebase -->
+    <script src="js/firebase-config.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>⚙️ Settings</h1>
+            <button id="backBtn" class="btn-secondary">Back to Race</button>
+        </header>
+
+        <div class="settings-section">
+            <h2>Manage Participants</h2>
+            <div class="add-participant-form">
+                <input type="text" id="newParticipantName" placeholder="Enter participant name">
+                <input type="file" id="participantPhoto" accept="image/*">
+                <button id="addBtn" class="btn-primary">Add Participant</button>
+            </div>
+
+            <div class="bulk-add-section" style="margin-top: 20px; padding-top: 20px; border-top: 1px solid #e0e0e0;">
+                <h3 style="margin-bottom: 10px; font-size: 1.1em;">Bulk Add Participants</h3>
+                <p style="color: #666; font-size: 0.9em; margin-bottom: 10px;">
+                    Enter multiple names separated by commas (e.g., "Alice, Bob, Charlie, Diana")
+                </p>
+                <textarea id="bulkParticipantNames" placeholder="Alice, Bob, Charlie, Diana, Eve" style="width: 100%; min-height: 80px; padding: 10px; border: 1px solid #ddd; border-radius: 4px; font-family: inherit; font-size: 14px; margin-bottom: 10px; resize: vertical;"></textarea>
+                <button id="bulkAddBtn" class="btn-primary">Add All Participants</button>
+            </div>
+
+            <div class="participants-list">
+                <h3>All Participants</h3>
+                <div id="participantsList" class="participants-grid"></div>
+            </div>
+        </div>
+
+        <div class="settings-section">
+            <h2>Firebase Configuration (Optional)</h2>
+            <p class="info-text">
+                <strong>Recommended:</strong> Edit <code>js/firebase-config.js</code> to configure Firebase.<br>
+                Or use the form below to configure via settings (stored in browser only).
+            </p>
+            <div class="firebase-config">
+                <label>
+                    <input type="checkbox" id="enableFirebase"> Enable Firebase (via Settings)
+                </label>
+                <div id="firebaseConfig" style="display: none;">
+                    <p style="color: #666; font-size: 0.9em; margin-bottom: 10px;">
+                        Note: This saves config in your browser. For codebase config, edit <code>js/firebase-config.js</code>
+                    </p>
+                    <input type="text" id="firebaseApiKey" placeholder="Firebase API Key">
+                    <input type="text" id="firebaseAuthDomain" placeholder="Auth Domain">
+                    <input type="text" id="firebaseProjectId" placeholder="Project ID">
+                    <input type="text" id="firebaseStorageBucket" placeholder="Storage Bucket">
+                    <input type="text" id="firebaseMessagingSenderId" placeholder="Messaging Sender ID">
+                    <input type="text" id="firebaseAppId" placeholder="App ID">
+                    <button id="saveFirebaseBtn" class="btn-primary">Save Firebase Config</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/settings.js"></script>
+</body>
+</html>
+
+
