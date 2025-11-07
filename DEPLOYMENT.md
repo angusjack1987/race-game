@@ -55,6 +55,81 @@
 
 ---
 
+### Option 2b: Netlify (Automatic Git Deployment - Recommended!)
+
+**Set up once, then updates are automatic!**
+
+#### Step 1: Initialize Git Repository (Already Done!)
+
+Your repository has been initialized. Next steps:
+
+#### Step 2: Create GitHub Repository
+
+1. **Go to**: https://github.com/new
+2. **Repository name**: `race-game` (or any name you prefer)
+3. **Visibility**: Choose Public or Private
+4. **DO NOT** initialize with README, .gitignore, or license
+5. **Click**: "Create repository"
+
+#### Step 3: Connect Local Repository to GitHub
+
+After creating the GitHub repo, GitHub will show you commands. Run these in your terminal:
+
+```bash
+cd /Users/angus.lindsay/Test
+
+# Add GitHub remote (replace YOUR_USERNAME with your GitHub username)
+git remote add origin https://github.com/YOUR_USERNAME/race-game.git
+
+# Push to GitHub
+git push -u origin main
+```
+
+**Note**: If you haven't set up Git credentials, you may need to:
+- Use a Personal Access Token instead of password
+- Or set up SSH keys
+
+#### Step 4: Connect Netlify to GitHub
+
+1. **Go to**: https://app.netlify.com/
+2. **Click**: "Add new site" → "Import an existing project"
+3. **Choose**: "Deploy with GitHub"
+4. **Authorize Netlify** to access your GitHub account (if prompted)
+5. **Select repository**: Choose `race-game` (or your repo name)
+6. **Configure build settings**:
+   - **Build command**: Leave empty (no build needed for static site)
+   - **Publish directory**: `/` (root directory)
+7. **Click**: "Deploy site"
+
+#### Step 5: Verify Deployment
+
+- Netlify will automatically deploy your site
+- You'll see a deployment log showing progress
+- When complete, your site will be live at: `https://random-name.netlify.app`
+- You can change the site name in Netlify settings
+
+#### Step 6: Automatic Updates
+
+Now, whenever you make changes:
+
+```bash
+# Make your changes to files
+# Then commit and push:
+git add .
+git commit -m "Your commit message"
+git push
+```
+
+**Netlify will automatically detect the push and redeploy your site!**
+
+**Benefits of Git Deployment:**
+- ✅ Automatic deployments on every push
+- ✅ Deployment history and rollback options
+- ✅ Preview deployments for pull requests
+- ✅ No manual drag-and-drop needed
+
+---
+
 ### Option 3: Vercel (Fast & Modern)
 
 1. **Go to**: https://vercel.com/
@@ -104,23 +179,28 @@ Make sure these files are included:
 
 ## Quick Start Commands
 
+**For Netlify Git Deployment:**
+
+```bash
+cd /Users/angus.lindsay/Test
+
+# Git is already initialized! Just connect to GitHub:
+
+# Add GitHub remote (replace YOUR_USERNAME with your GitHub username)
+git remote add origin https://github.com/YOUR_USERNAME/race-game.git
+
+# Push to GitHub
+git push -u origin main
+```
+
+Then connect Netlify to your GitHub repository (see Option 2b above).
+
 **For GitHub Pages:**
 
 ```bash
 cd /Users/angus.lindsay/Test
 
-# Create .gitignore (exclude unnecessary files)
-cat > .gitignore << EOF
-node_modules/
-.env
-*.log
-.DS_Store
-EOF
-
-# Initialize git
-git init
-git add .
-git commit -m "Race Game deployment"
+# Git is already initialized! Just connect to GitHub:
 
 # Add GitHub remote (replace YOUR_USERNAME)
 git remote add origin https://github.com/YOUR_USERNAME/race-game.git
@@ -159,6 +239,18 @@ Visit: http://localhost:8000
 **Settings page not working?**
 - Ensure `settings.html` is in the root directory
 - Check that paths are relative (not absolute)
+
+**Git push errors?**
+- Make sure you've created the GitHub repository first
+- Verify your GitHub username is correct in the remote URL
+- If using HTTPS, you may need a Personal Access Token instead of password
+- Check: `git remote -v` to verify remote is set correctly
+
+**Netlify deployment fails?**
+- Check build logs in Netlify dashboard
+- Verify publish directory is set to `/` (root)
+- Make sure build command is empty (no build needed)
+- Check that all files are committed and pushed to GitHub
 
 ---
 
