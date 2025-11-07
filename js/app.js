@@ -239,6 +239,7 @@ class RaceGame {
 
     addParticipant() {
         const select = document.getElementById('participantSelect');
+        const vehicleSelect = document.getElementById('vehicleTypeSelect');
         const index = parseInt(select.value);
         
         if (isNaN(index) || index < 0 || index >= this.allParticipants.length) {
@@ -247,29 +248,46 @@ class RaceGame {
 
         const participant = this.allParticipants[index];
         if (!this.currentParticipants.find(p => p.name === participant.name)) {
+            // Use selected vehicle type, or participant's default, or random
+            let vehicleType = vehicleSelect.value;
+            if (!vehicleType) {
+                vehicleType = participant.vehicleType || this.getRandomVehicleType();
+            }
+            
             this.currentParticipants.push({
                 name: participant.name,
                 photo: participant.photo,
-                vehicleType: participant.vehicleType || this.getRandomVehicleType()
+                vehicleType: vehicleType
             });
             this.updateUI();
         }
         
         select.value = '';
+        vehicleSelect.value = ''; // Reset to "Auto"
     }
 
     addAllParticipants() {
+        const vehicleSelect = document.getElementById('vehicleTypeSelect');
+        const selectedVehicleType = vehicleSelect.value; // Get selected vehicle type
+        
         this.allParticipants.forEach(p => {
             if (!this.currentParticipants.find(cp => cp.name === p.name)) {
+                // Use selected vehicle type for all, or participant's default, or random
+                let vehicleType = selectedVehicleType;
+                if (!vehicleType) {
+                    vehicleType = p.vehicleType || this.getRandomVehicleType();
+                }
+                
                 this.currentParticipants.push({
                     name: p.name,
                     photo: p.photo,
-                    vehicleType: p.vehicleType || this.getRandomVehicleType()
+                    vehicleType: vehicleType
                 });
             }
         });
         this.updateUI();
         document.getElementById('participantSelect').value = '';
+        vehicleSelect.value = ''; // Reset to "Auto"
     }
 
     getRandomVehicleType() {
@@ -291,10 +309,44 @@ class RaceGame {
             return;
         }
 
-        this.currentParticipants.forEach(p => {
+        this.currentParticipants.forEach((p, index) => {
             const tag = document.createElement('span');
             tag.className = 'participant-tag';
-            tag.textContent = p.name;
+            
+            // Create name span
+            const nameSpan = document.createElement('span');
+            nameSpan.textContent = p.name;
+            nameSpan.style.marginRight = '8px';
+            tag.appendChild(nameSpan);
+            
+            // Create vehicle type selector
+            const vehicleSelect = document.createElement('select');
+            vehicleSelect.value = p.vehicleType || 'car';
+            vehicleSelect.innerHTML = `
+                <option value="car">🚗 Car</option>
+                <option value="motorbike">🏍️ Motorbike</option>
+                <option value="bicycle">🚲 Bicycle</option>
+            `;
+            vehicleSelect.addEventListener('change', (e) => {
+                p.vehicleType = e.target.value;
+                this.updateCurrentlyRacing(); // Refresh display
+            });
+            tag.appendChild(vehicleSelect);
+            
+            // Create remove button
+            const removeBtn = document.createElement('button');
+            removeBtn.textContent = '×';
+            removeBtn.title = 'Remove from race';
+            removeBtn.addEventListener('click', () => {
+                // Find and remove by name to avoid index issues
+                const participantIndex = this.currentParticipants.findIndex(cp => cp.name === p.name);
+                if (participantIndex !== -1) {
+                    this.currentParticipants.splice(participantIndex, 1);
+                    this.updateUI();
+                }
+            });
+            tag.appendChild(removeBtn);
+            
             container.appendChild(tag);
         });
     }

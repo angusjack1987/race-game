@@ -78,6 +78,39 @@ header button {
     font-weight: 500;
 }
 
+.participant-tag select {
+    background: rgba(255,255,255,0.2);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 4px;
+    color: white;
+    padding: 4px 8px;
+    font-size: 0.85em;
+    cursor: pointer;
+}
+
+.participant-tag select option {
+    background: #667eea;
+    color: white;
+}
+
+.participant-tag button {
+    background: rgba(255,255,255,0.2);
+    border: none;
+    color: white;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+    font-size: 16px;
+    line-height: 1;
+    padding: 0;
+    margin-left: 4px;
+}
+
+.participant-tag button:hover {
+    background: rgba(255,255,255,0.3);
+}
+
 .winner-display {
     font-size: 1.5em;
     font-weight: bold;
